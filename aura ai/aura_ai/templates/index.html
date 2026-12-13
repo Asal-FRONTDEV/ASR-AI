@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="ASR AI — your intelligent assistant.">
+  <title>ASR AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="app-shell">
+<aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div class="brand-copy">
+          <strong>ASR</strong>
+          <span>AI ASSISTANT</span>
+        </div>
+      </div>
+
+      <button class="new-chat" id="newChatBtn" type="button">
+        <span class="new-chat-icon">＋</span>
+        <span>New conversation</span>
+      </button>
+
+      <div class="sidebar-section-label">YOUR CONVERSATIONS</div>
+      <div class="chat-list" id="chatList"></div>
+
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <span>AI assistant ready</span>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="mini-orb">✧</div>
+        <p>Curiosity starts<br>with a question.</p>
+        <span class="sidebar-version">ASR AI · LOCAL ASSISTANT</span>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+
+      <header class="topbar">
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open conversation menu"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >☰</button>
+
+        <div class="mobile-brand">
+          <span class="brand-mark">✦</span>
+          <span>ASR AI</span>
+        </div>
+
+        <div class="topbar-spacer"></div>
+
+        <div class="model-pill" title="ASR AI is ready">
+          <span class="pulse"></span>
+          <span>ASR AI</span>
+          <span class="model-pill-label">LOCAL MODEL</span>
+        </div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb">
+            <span>✦</span>
+          </div>
+
+          <p class="eyebrow">A NEW WAY TO EXPLORE</p>
+
+          <h1>
+            What’s on your<br>
+            <em>mind today?</em>
+          </h1>
+
+          <p class="welcome-copy">
+            Ask a question, explore an idea, or start something new.<br>
+            ASR is here to help.
+          </p>
+
+          <div class="suggestions">
+            <button class="suggestion" type="button"
+              data-prompt="Explain artificial intelligence in simple terms.">
+              <span class="suggestion-icon">✧</span>
+              <span>Explain AI simply</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+
+            <button class="suggestion" type="button"
+              data-prompt="Give me three creative project ideas for a student.">
+              <span class="suggestion-icon">◈</span>
+              <span>Find project ideas</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+
+            <button class="suggestion" type="button"
+              data-prompt="Teach me one interesting fact about space.">
+              <span class="suggestion-icon">◎</span>
+              <span>Discover something</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm" enctype="multipart/form-data">
+
+          <input
+            type="file"
+            id="fileInput"
+            accept=".txt,text/plain"
+            hidden
+          >
+
+          <button
+            type="button"
+            class="upload-btn"
+            id="uploadBtn"
+            title="Upload TXT file"
+            aria-label="Upload TXT file"
+          >＋</button>
+
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="Message ASR..."
+            aria-label="Message ASR"
+          ></textarea>
+
+          <button
+            class="send-btn"
+            id="sendBtn"
+            type="submit"
+            aria-label="Send message"
+          >↑</button>
+
+        </form>
+
+        <div id="fileStatus" aria-live="polite"></div>
+
+        <p class="disclaimer">
+          ASR can make mistakes. Check important information.
+        </p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
